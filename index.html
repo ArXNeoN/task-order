@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group dependent tasks into stages and spot circular dependencies.">
+  <title>Task Order | Mert K.</title>
+  <link rel="stylesheet" href="order.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header><a href="https://arxneon.github.io/#projects">Back to portfolio</a><a href="https://github.com/ArXNeoN/task-order">View source</a></header>
+  <main>
+    <h1>Task Order</h1>
+    <p>Find which tasks can start together and which ones have to wait.</p>
+    <div class="layout">
+      <form id="plan">
+        <label for="tasks">Tasks and prerequisites</label>
+        <p id="hint">Use one line per task. Add a colon, then list any prerequisites separated by commas.</p>
+        <textarea name="tasks" id="tasks" rows="8" maxlength="20000" aria-describedby="hint" spellcheck="false">Write brief:
+Gather assets:
+Build page: Write brief, Gather assets
+Prepare copy: Write brief
+Review: Build page, Prepare copy</textarea>
+        <div class="actions"><button type="submit">Plan stages</button><button type="reset">Reset example</button></div>
+      </form>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Work stages</h2>
+        <p id="status" role="status"></p>
+        <ol id="stages"></ol>
+        <p id="blocked" role="alert" hidden></p>
+        <noscript>Enable JavaScript to plan your stages.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
